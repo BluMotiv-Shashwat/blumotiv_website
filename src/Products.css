@@ -1,0 +1,300 @@
+/* src/Products.css */
+
+/* --- GLOBAL --- */
+.products-page {
+  background-color: #0d1a2b !important; /* Deep Navy Blue */ 
+  color: white;
+  min-height: 100vh;
+  padding-top: 80px;
+}
+
+.container {
+  padding: 0 24px;
+  margin: 0 auto;
+  max-width: 1280px;
+}
+
+/* =========================================
+   --- HERO SECTION (Clean Text) ---
+   ========================================= */
+.product-hero-clean {
+  padding: 100px 0 80px;
+  /* Transparent so the page gradient shows through */
+  background-color: transparent; 
+  text-align: left;
+}
+
+.hero-badge {
+  display: inline-block;
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: #94a3b8;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  padding: 8px 16px;
+  margin-bottom: 30px;
+  background: rgba(255, 255, 255, 0.05);
+}
+
+.hero-title-clean {
+  font-size: 4rem;
+  font-weight: 700;
+  margin-bottom: 25px;
+  color: white;
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+}
+
+.hero-subtitle-clean {
+  font-size: 1.4rem;
+  color: white;
+  font-weight: 400;
+  margin-bottom: 25px;
+  max-width: 900px;
+  line-height: 1.4;
+}
+
+.hero-desc-clean {
+  font-size: 1.05rem;
+  color: #94a3b8;
+  margin-bottom: 40px;
+  max-width: 800px;
+  line-height: 1.6;
+}
+
+.hero-btn {
+  padding: 14px 32px;
+  font-size: 1rem;
+  border-radius: 4px;
+  font-weight: 600;
+}
+
+/* =========================================
+   --- SECTIONS GENERIC ---
+   ========================================= */
+.capabilities-section, .why-section {
+  padding: 60px 0;
+  background-color: transparent; /* Allows page background to show */
+}
+
+.section-title {
+  font-size: 2.5rem;
+  font-weight: 700;
+  margin-bottom: 15px;
+  color: white;
+  text-align: left;
+  width: 100%;
+}
+
+.section-desc {
+  font-size: 1rem;
+  color: var(--text-muted);
+  margin-bottom: 50px;
+  text-align: left;
+  margin-left: 0;
+  max-width: 600px;
+}
+
+/* GRIDS */
+.capabilities-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+}
+
+.why-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 24px;
+  margin-bottom: 120px;
+}
+
+
+/* ============================================================
+   --- CORE CAPABILITIES: GLASS STYLE (Rounded, Full Border) ---
+   ============================================================ */
+.cap-card {
+  /* GLASS EFFECT: Semi-transparent dark background */
+  background: rgba(255, 255, 255, 0.03); 
+  
+  /* Blur whatever is behind the card */
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+
+  /* Subtle full border */
+  border: 1px solid rgba(255, 255, 255, 0.08);
+
+  /* Rounded corners (matching your image preference) */
+  border-radius: 12px;
+
+  /* Layout */
+  padding: 40px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  height: 100%;
+  
+  /* Smooth transition for hover state */
+  transition: border-color 0.3s ease, background-color 0.3s ease;
+}
+
+/* Hover: Slightly lighter border/bg to enhance glass feel */
+.cap-card:hover {
+  border-color: rgba(255, 255, 255, 0.15);
+  background: rgba(255, 255, 255, 0.05);
+}
+
+.cap-icon {
+  margin-bottom: 25px;
+  color: white;
+}
+
+.cap-card h3 {
+  font-size: 1.3rem;
+  font-weight: 700;
+  margin-bottom: 15px;
+  color: white;
+}
+
+.cap-card p {
+  color: #94a3b8;
+  font-size: 0.95rem;
+  line-height: 1.6;
+  font-weight: 400;
+}
+
+
+/* ============================================================
+   --- WHY DIFFERENT: GLASS STYLE (Sharp, White Left Line) ---
+   ============================================================ */
+.why-card {
+  /* GLASS EFFECT */
+  background-color: rgba(255, 255, 255, 0.03); 
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  
+  /* Reset default border */
+  border: none;
+  
+  /* LEFT WHITE LINE (Specific to "Why Different") */
+  border-left: 4px solid white; 
+  
+  /* Sharp corners for this section */
+  border-radius: 0; 
+  
+  /* Layout */
+  padding: 40px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  height: 100%;
+  
+  /* No movement on hover requested */
+  transition: none;
+}
+
+.why-card:hover {
+  transform: none; 
+  cursor: default;
+  background-color: rgba(255, 255, 255, 0.03); /* Keep consistent */
+  border-left-color: white; 
+}
+
+.why-card h3 {
+  font-size: 1.3rem;
+  font-weight: 700;
+  margin-bottom: 15px;
+  color: white;
+}
+
+.why-card p {
+  color: #94a3b8;
+  font-size: 0.95rem;
+  line-height: 1.6;
+  font-weight: 400;
+}
+
+
+/* =========================================
+   --- BOTTOM CTA BOXES ---
+   ========================================= */
+/* src/Products.css */
+
+/* ... (keep previous styles) ... */
+
+/* =========================================
+   --- BOTTOM CTA BOXES (NOW GLASS) ---
+   ========================================= */
+.product-bottom-layout {
+  display: flex;
+  flex-direction: column;
+  gap: 40px;
+  align-items: center;
+  max-width: 900px;
+  margin: 0 auto 80px;
+}
+
+.bottom-cta-box {
+  /* GLASS EFFECT */
+  background: rgba(255, 255, 255, 0.02); 
+  
+  /* Blur whatever is behind the box */
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+
+  /* Subtle glass border */
+  border: 1px solid rgba(255, 255, 255, 0.08);
+
+  /* Match rounded corners of other glass elements */
+  border-radius: 8px; 
+
+  /* Layout */
+  padding: 60px;
+  text-align: center;
+  width: 100%;
+  
+  /* Optional: Smooth hover transition */
+  transition: border-color 0.3s ease, background-color 0.3s ease;
+}
+
+/* Optional hover effect */
+.bottom-cta-box:hover {
+    border-color: rgba(255, 255, 255, 0.15);
+    background: rgba(255, 255, 255, 0.04);
+}
+
+.bottom-cta-box h2 {
+  font-size: 1.8rem;
+  font-weight: 700;
+  margin-bottom: 15px;
+  color: white;
+}
+
+.bottom-cta-box p {
+  color: #94a3b8;
+  margin-bottom: 30px;
+  font-size: 1rem;
+}
+
+.btn-primary-sharp {
+  background-color: var(--accent-blue);
+  color: white;
+  padding: 12px 28px;
+  border: none;
+  border-radius: 2px;
+  font-weight: 600;
+  cursor: pointer;
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+/* ... (rest of CSS) ... */
+
+/* Responsive */
+@media (max-width: 960px) {
+  .hero-title-clean { font-size: 3rem; }
+  .capabilities-grid, .why-grid { grid-template-columns: 1fr; }
+}

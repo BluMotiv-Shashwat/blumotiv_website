@@ -1,0 +1,140 @@
+/* src/Articles.css */
+
+/* --- GLOBAL PAGE SETUP --- */
+.articles-page {
+  background-color: #0d1a2b !important; /* Deep Navy Blue */ 
+  color: white;
+  min-height: 100vh;
+  padding-top: 80px;
+}
+
+.container {
+  padding: 0 24px;
+  margin: 0 auto;
+  max-width: 1000px;
+}
+
+/* --- HEADER --- */
+.art-header {
+  padding: 80px 0 60px;
+  text-align: left;
+}
+.art-title {
+  font-size: 3.5rem; font-weight: 700; margin-bottom: 20px; color: white;
+}
+.art-subtitle {
+  font-size: 1.1rem; color: #94a3b8; max-width: 600px; line-height: 1.6;
+}
+
+/* --- LIST SECTION --- */
+.art-list-section {
+  padding-bottom: 100px;
+}
+.art-section-head {
+  margin-bottom: 40px;
+}
+.art-section-head h2 {
+  font-size: 1.8rem; font-weight: 700; margin-bottom: 10px; color: white;
+}
+.art-section-head p {
+  color: #64748b; font-size: 0.95rem;
+}
+
+/* --- ARTICLE CARDS (Glass Look) --- */
+.art-grid {
+  display: flex; flex-direction: column; gap: 20px;
+}
+.art-card {
+  background: rgba(255, 255, 255, 0.02);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 4px;
+  padding: 30px;
+  transition: border-color 0.3s ease, background-color 0.3s ease;
+  display: flex; flex-direction: column; align-items: flex-start;
+}
+.art-card:hover {
+  border-color: rgba(255, 255, 255, 0.2);
+  background: rgba(255, 255, 255, 0.04);
+}
+.art-card-top {
+  display: flex; align-items: center; gap: 15px; margin-bottom: 15px;
+}
+.art-tag {
+  background: rgba(255, 255, 255, 0.1);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  color: #e2e8f0;
+  font-size: 0.75rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  padding: 4px 8px;
+  border-radius: 2px;
+}
+.art-meta {
+  color: #64748b; font-size: 0.85rem; font-family: monospace;
+}
+.art-card h3 {
+  font-size: 1.4rem; font-weight: 700; color: white; margin-bottom: 12px; line-height: 1.3;
+}
+.art-card p {
+  color: #94a3b8; font-size: 1rem; line-height: 1.6; margin-bottom: 25px; max-width: 850px;
+}
+.art-link {
+  display: inline-flex; align-items: center; gap: 8px; color: #e2e8f0; text-decoration: none; font-size: 0.9rem; font-weight: 500; border: 1px solid rgba(255, 255, 255, 0.2); padding: 8px 16px; border-radius: 2px; transition: all 0.2s ease;
+}
+.art-link:hover {
+  background-color: white; color: black; border-color: white;
+}
+.arrow-icon { opacity: 0.7; }
+
+/* --- BOTTOM CTA (UPDATED TO MATCH IMAGE) --- */
+.art-footer-cta {
+  padding: 60px 0 100px;
+  display: flex;
+  justify-content: center;
+}
+
+.cta-center-content {
+  text-align: center;
+  max-width: 700px;
+  margin: 0 auto;
+}
+
+.art-footer-cta h2 {
+  font-size: 2.2rem;
+  font-weight: 700;
+  margin-bottom: 20px;
+  color: white;
+}
+
+.art-footer-cta p {
+  color: #94a3b8;
+  margin-bottom: 40px;
+  font-size: 1.1rem;
+  line-height: 1.5;
+}
+
+/* The Blue Contact Button */
+.art-cta-btn {
+  background-color: var(--accent-blue); /* Matches theme blue */
+  color: white;
+  padding: 16px 48px;
+  font-size: 1rem;
+  font-weight: 600;
+  border: none;
+  border-radius: 4px; /* Slight rounding like image */
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+}
+
+.art-cta-btn:hover {
+  background-color: #322ed1; /* Slightly darker on hover */
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .art-title { font-size: 2.5rem; }
+  .art-card { padding: 20px; }
+  .art-card h3 { font-size: 1.2rem; }
+  .art-footer-cta h2 { font-size: 1.8rem; }
+}

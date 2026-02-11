@@ -1,0 +1,316 @@
+/* src/Technology.css */
+
+:root {
+  background-color: #1a2332 !important; /* Deep Navy Blue */
+  --bg-card-dark: #111827; 
+  --accent-blue: #1d71f2;
+  --text-grey: #94a3b8;
+  --border-light: rgba(255, 255, 255, 0.1);
+  /* Global Font Setting for this page */
+  --font-main: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+}
+
+.technology-page {
+  background-color: var(--bg-dark);
+  color: white;
+  min-height: 100vh;
+  font-family: var(--font-main);
+}
+
+/* --- 1. HERO SECTION --- */
+.tech-hero-fullscreen {
+  height: 90vh;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  position: relative;
+  background: radial-gradient(circle at center, #0f172a 0%, #1a2332 80%);
+  padding: 0 20px;
+}
+
+.tech-hero-content h1 {
+  font-family: var(--font-main);
+  font-size: 4.5rem; /* Slightly larger for thin font legibility */
+  
+  /* UPDATED: Thin font weight to match instruction */
+  font-weight: 300; 
+  
+  line-height: 1.1;
+  margin-bottom: 30px;
+  letter-spacing: -0.5px; /* Tighter spacing for modern look */
+  color: white;
+}
+
+.highlight-text {
+  color: #ffffff;
+  /* Optional: Make the highlighted part slightly thicker if desired, 
+     or keep it 300 for uniform thinness */
+  font-weight: 400; 
+}
+
+.tech-hero-content p {
+  font-family: var(--font-main);
+  font-size: 1.35rem;
+  color: var(--text-grey);
+  max-width: 750px;
+  line-height: 1.6;
+  
+  /* UPDATED: Thin weight */
+  font-weight: 300;
+}
+
+.tech-hero-content strong {
+  font-weight: 500; /* Subtle bold */
+  color: white;
+}
+
+.scroll-indicator {
+  position: absolute;
+  bottom: 40px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  color: var(--text-grey);
+  font-size: 0.85rem;
+  opacity: 0.7;
+  font-weight: 300;
+}
+
+/* --- 2. TECH CARD LIST (GLASS EFFECT) --- */
+.tech-list-section {
+  padding: 80px 24px;
+  max-width: 1280px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 60px; 
+}
+
+/* THE CARD CONTAINER - GLASS STYLE */
+.tech-card-split {
+  display: flex;
+  flex-direction: row; 
+  
+  /* GLASS BACKGROUND */
+  background: rgba(255, 255, 255, 0.02); 
+  backdrop-filter: blur(16px); 
+  -webkit-backdrop-filter: blur(16px); 
+  
+  /* BORDERS */
+  border: 1px solid rgba(255, 255, 255, 0.08); 
+  border-radius: 12px;
+  
+  overflow: hidden; 
+  min-height: 400px;
+  
+  /* SHADOW & TRANSITION */
+  box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.3); 
+  transition: transform 0.3s ease, border-color 0.3s ease, background-color 0.3s ease;
+}
+
+/* HOVER STATE: White Glass Effect */
+.tech-card-split:hover {
+  background: rgba(255, 255, 255, 0.06); 
+  border-color: rgba(255, 255, 255, 0.25); 
+  transform: translateY(-5px);
+}
+
+/* LEFT SIDE: Content */
+.tech-content-side {
+  flex: 1; 
+  padding: 50px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.tech-header-group {
+  display: flex;
+  align-items: flex-start;
+  gap: 20px;
+  margin-bottom: 20px;
+}
+
+.tech-icon-box {
+  width: 50px;
+  height: 50px;
+  background: rgba(255,255,255,0.05);
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: white; 
+  flex-shrink: 0;
+  border: 1px solid var(--border-light);
+}
+
+.tech-title {
+  font-family: var(--font-main);
+  font-size: 2.2rem;
+  
+  /* UPDATED: Thinner title */
+  font-weight: 600; 
+  
+  color: white;
+  margin: 0 0 5px 0;
+  line-height: 1.1;
+  letter-spacing: -0.5px;
+}
+
+.tech-subtitle {
+  font-family: var(--font-main);
+  font-size: 0.9rem;
+  color: #ffffff;
+  
+  /* UPDATED: Clean, medium weight */
+  font-weight: 500;
+  
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  opacity: 0.9;
+}
+
+.tech-description {
+  font-family: var(--font-main);
+  font-size: 1.05rem;
+  color: #cbd5e1;
+  line-height: 1.7;
+  margin-bottom: 30px;
+  
+  /* UPDATED: Thin body text */
+  font-weight: 300; 
+}
+
+/* Points List */
+.tech-points-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: grid;
+  grid-template-columns: 1fr; 
+  gap: 12px;
+}
+
+.tech-points-list li {
+  font-family: var(--font-main);
+  position: relative;
+  padding-left: 20px;
+  color: var(--text-grey);
+  font-size: 0.95rem;
+  line-height: 1.5;
+  
+  /* UPDATED: Thin list text */
+  font-weight: 300;
+}
+
+/* Bullet Points */
+.tech-points-list li::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 10px;
+  width: 5px;
+  height: 5px;
+  background-color: #ffffff; 
+  border-radius: 1px; 
+}
+
+/* RIGHT SIDE: Image */
+.tech-image-side {
+  flex: 0.8; 
+  position: relative;
+  min-height: 100%;
+}
+
+.tech-image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+/* --- CTA SECTION (UPDATED TO GLASS CARD) --- */
+.tech-cta-section {
+  padding: 100px 24px;
+  display: flex;
+  justify-content: center;
+  background: transparent !important;
+}
+
+.tech-cta-glass-card {
+  width: 100%;
+  max-width: 1200px;
+  
+  /* GLASS STYLING matching the tech cards */
+  background: rgba(255, 255, 255, 0.02); 
+  backdrop-filter: blur(16px); 
+  -webkit-backdrop-filter: blur(16px); 
+  
+  border: 1px solid rgba(255, 255, 255, 0.08); 
+  border-radius: 12px; /* Consistent rounded corners */
+  
+  padding: 80px 60px;
+  text-align: left; /* Left alignment per image */
+  
+  box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.3);
+}
+
+.tech-cta-glass-card h2 {
+  font-family: var(--font-main);
+  font-size: 2.2rem;
+  
+  /* UPDATED: Title weight */
+  font-weight: 600;
+  
+  color: white;
+  margin-bottom: 16px;
+  letter-spacing: -0.5px;
+}
+
+.tech-cta-glass-card p {
+  font-family: var(--font-main);
+  color: var(--text-grey);
+  font-size: 1.1rem;
+  margin-bottom: 40px;
+  max-width: 600px;
+  line-height: 1.6;
+  
+  /* UPDATED: Thin text */
+  font-weight: 300;
+}
+
+.btn-tech-cta {
+  background-color: #247FFF !important;
+  color: white;
+  border: none;
+  border-radius: 2px;
+  padding: 16px 32px;
+  font-size: 1rem;
+  font-weight: 500; /* Medium weight for button text */
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+  font-family: var(--font-main);
+}
+.btn-tech-cta:hover {
+  background-color: #1a6ce0 !important;
+}
+
+/* RESPONSIVE */
+@media (max-width: 960px) {
+  .tech-card-split {
+    flex-direction: column; 
+  }
+  .tech-image-side {
+    height: 250px;
+    flex: none;
+  }
+  .tech-content-side {
+    padding: 30px;
+  }
+  .tech-hero-content h1 { font-size: 3rem; }
+  .tech-cta-glass-card { padding: 40px 30px; }
+}

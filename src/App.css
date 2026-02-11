@@ -1,0 +1,1436 @@
+/* src/App.css */
+
+/* --- RESET & VARIABLES (Updated with New Background Color) --- */
+:root {
+  /* NEW: Deep Navy Blue (#0A1624) */
+  --bg-dark: #0A1624; 
+  
+  /* Harmonized section colors to match the new navy base */
+  --bg-section: #101d2d; 
+  --bg-card: #16263a;
+  
+  /* Keep other existing variables */
+  --text-main: #ffffff;
+  --text-muted: #94a3b8;
+  --accent-blue: #3d38f5;
+  --accent-glow: rgba(61, 56, 245, 0.15);
+}
+
+/* Ensure the body and html use this color to prevent white flashes */
+html, body {
+    background-color: var(--bg-dark);
+    color: var(--text-main);
+    margin: 0;
+    padding: 0;
+}
+
+/* Update the global app wrapper gradient for better blending */
+.app {
+  background-color: var(--bg-dark);
+  min-height: 100vh;
+  background-image: radial-gradient(
+    80% 50% at 50% -20%, 
+    var(--accent-glow) 0%, 
+    rgba(10, 22, 36, 0) 100% /* Blends into #0A1624 */
+  );
+  background-repeat: no-repeat;
+}
+
+/* --- UTILITIES --- */
+.container {
+  width: 100%;
+  max-width: 1280px;
+  margin-inline: auto;
+  padding: 0 24px;
+}
+
+/* --- BUTTONS --- */
+.btn {
+  padding: 12px 28px;
+  border-radius: 6px;
+  font-weight: var(--fw-medium);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  font-size: 0.95rem;
+}
+.btn-primary { background-color: var(--accent-blue); color: white; border: none; box-shadow: 0 4px 14px 0 rgba(61, 56, 245, 0.39); }
+.btn-primary:hover { background-color: var(--accent-blue-hover); transform: translateY(-1px); }
+
+.btn-outline { background-color: transparent; border: 1px solid rgba(255,255,255,0.2); color: white; }
+.btn-outline:hover { border-color: white; background: rgba(255,255,255,0.05); }
+
+/* --- NAVBAR --- */
+.navbar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  z-index: 1000;
+  padding: 20px 0;
+  transition: all 0.3s ease;
+  background: transparent;
+}
+
+.navbar.scrolled {
+  background-color: rgba(17, 21, 28, 0.9); /* Matches new var(--bg-dark) with opacity */
+  backdrop-filter: blur(12px);
+  padding: 15px 0;
+  border-bottom: 1px solid var(--border-color);
+}
+
+/* src/App.css */
+
+.nav-content { 
+    width: 100%; 
+    max-width: 1280px; 
+    
+    /* --- THIS IS THE FIX: Centers the container --- */
+    margin: 0 auto; 
+    
+    padding: 0 24px;
+    display: flex; 
+    justify-content: space-between; 
+    align-items: center; 
+}
+
+.logo { 
+    font-size: 1.4rem; 
+    font-weight: var(--fw-bold);
+    display: flex; 
+    align-items: center; 
+    gap: 10px; 
+    color: white; 
+    text-decoration: none;
+    letter-spacing: -0.02em;
+}
+
+.nav-links { display: flex; gap: 32px; }
+.nav-links a { 
+    text-decoration: none; 
+    color: #cbd5e1; /* Lighter grey for better contrast on new bg */
+    font-size: 0.95rem; 
+    font-weight: var(--fw-light); 
+    transition: color 0.2s; 
+}
+.nav-links a:hover { color: white; }
+
+.nav-btn { 
+    background: var(--accent-blue);
+    color: white;
+    padding: 8px 20px; 
+    border-radius: 4px; 
+    font-weight: var(--fw-medium); 
+    border: none; 
+    cursor: pointer; 
+    transition: all 0.3s ease; 
+}
+.nav-btn:hover { background: var(--accent-blue-hover); }
+.mobile-toggle { display: none; background: none; border: none; color: white; cursor: pointer; padding: 5px; }
+
+
+/* --- DROPDOWN STYLES --- */
+.nav-dropdown-container {
+  position: relative;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  cursor: pointer;
+}
+
+.nav-link-dropdown-trigger {
+  color: #cbd5e1; /* Matched to nav-links a */
+  font-size: 0.95rem;
+  font-weight: 300;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  transition: color 0.2s;
+}
+
+.nav-dropdown-container:hover .nav-link-dropdown-trigger {
+  color: white;
+}
+
+.nav-dropdown-menu {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  width: 180px;
+  background-color: var(--bg-card);
+  border: 1px solid var(--border-color);
+  border-radius: 6px;
+  padding: 8px 0;
+  box-shadow: 0 10px 25px rgba(0,0,0,0.5);
+  display: flex;
+  flex-direction: column;
+  z-index: 1100;
+}
+
+.dropdown-item {
+  padding: 12px 16px;
+  color: #cbd5e1 !important;
+  font-size: 0.9rem !important;
+  text-decoration: none;
+  transition: all 0.2s;
+  display: block;
+}
+
+.dropdown-item:hover {
+  background-color: rgba(61, 56, 245, 0.1);
+  color: white !important;
+}
+
+/* --- MOBILE MENU --- */
+.mobile-menu-overlay {
+    position: fixed;
+    inset: 0;
+    width: 100vw;
+    height: 100vh;
+    background-color: var(--bg-dark);
+    z-index: 2000;
+    display: flex;
+    flex-direction: column;
+    padding: 24px;
+}
+.mobile-menu-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 40px; }
+.mobile-menu-links { display: flex; flex-direction: column; gap: 0; flex-grow: 1; }
+.mobile-menu-links a { text-decoration: none; color: #e2e8f0; font-size: 1.25rem; font-weight: var(--fw-light); padding: 16px 0; border-bottom: 1px solid var(--border-color); }
+.mobile-menu-btn { width: 100%; padding: 16px; font-size: 1.1rem; margin-top: 20px; background: var(--accent-blue); color: white; border: none; border-radius: 4px;}
+
+
+/* --- HERO SECTION --- */
+.hero {
+  position: relative;
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  overflow: hidden;
+}
+
+/* src/App.css */
+
+/* ... existing styles ... */
+
+.hero-bg-wrapper {
+  position: relative;
+  width: 100%;
+  height: 100vh;
+  min-height: 700px;
+}
+
+.hero-bg {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  /* Kept the sun position setting from previous turn */
+  object-position: center 20%; 
+}
+
+.hero-overlay {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  
+  /* --- CHANGE THIS LINE --- */
+  /* Use a very light dark tint (0.2 opacity) to match Image 2's brightness */
+  background: rgba(0, 0, 0, 0.2); 
+}
+
+/* ... rest of CSS ... */
+
+/* src/App.css */
+
+.hero-content {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    /* This centers the content perfectly */
+    transform: translate(-50%, -50%); 
+    z-index: 10;
+    width: 100%;
+    max-width: 900px;
+    padding: 0 20px;
+    
+    /* Ensure text aligns to the center */
+    text-align: center; 
+}
+.hero-title { 
+    font-size: 4rem; 
+    line-height: 1.1; 
+    font-weight: var(--fw-bold);
+    margin-bottom: 1.5rem; 
+    letter-spacing: -0.03em;
+    color: white;
+}
+.hero-subtitle {
+    font-size: 1.25rem;
+    color: #d4d4d8; 
+    margin-bottom: 2.5rem;
+    font-weight: var(--fw-light);
+}
+.hero-actions { display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap; }
+
+/* --- SECTIONS & CARDS --- */
+.section { padding: 100px 0; }
+.section.bg-secondary { background-color: var(--bg-section); }
+
+.section-header { text-align: center; margin-bottom: 60px; }
+.section-title { font-size: 2.5rem; font-weight: var(--fw-bold); margin-bottom: 1rem; color: white; letter-spacing: -0.02em; }
+.section-desc { color: var(--text-muted); font-size: 1.1rem; max-width: 700px; margin-inline: auto; font-weight: var(--fw-light); }
+
+.grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 24px; width: 100%; }
+
+.card {
+  background: var(--bg-card);
+  padding: 40px;
+  border-radius: 12px;
+  border: 1px solid var(--border-color);
+  transition: transform 0.3s ease, border-color 0.3s ease;
+}
+.card:hover { transform: translateY(-5px); border-color: var(--accent-blue); }
+.card-title { font-size: 1.4rem; font-weight: var(--fw-bold); margin-bottom: 0.5rem; color: white; }
+.card-subtitle { color: var(--text-muted); font-size: 0.9rem; margin-bottom: 1.5rem; display: block; }
+.card-tags { display: flex; gap: 8px; margin-top: 2rem; }
+.tag { background: rgba(255,255,255,0.05); font-size: 0.75rem; padding: 6px 12px; border-radius: 4px; color: #d4d4d8; border: 1px solid rgba(255,255,255,0.1); }
+
+/* --- TECH SPLIT --- */
+.split-section { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; align-items: stretch; }
+.dark-box { 
+    background: var(--bg-card); 
+    padding: 40px; 
+    border: 1px solid var(--border-color); 
+    border-radius: 12px; 
+    height: 100%; 
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+.feature-list { list-style: none; margin: 2rem 0; }
+.feature-list li { margin-bottom: 1rem; display: flex; align-items: center; gap: 12px; color: #e2e8f0; font-weight: var(--fw-light); }
+.dot { width: 6px; height: 6px; background-color: var(--accent-blue); border-radius: 50%; }
+.tech-item { padding: 1rem 0; border-bottom: 1px solid var(--border-color); display: flex; gap: 1rem; align-items: center; }
+.square-dot { width: 8px; height: 8px; background: var(--accent-blue); }
+
+/* --- PRODUCTS --- */
+.product-card { background: var(--bg-card); border: 1px solid var(--border-color); border-radius: 12px; overflow: hidden; transition: transform 0.3s;}
+.product-card:hover { transform: translateY(-5px); }
+.product-img-wrapper { height: 240px; width: 100%; position: relative; overflow: hidden; }
+.product-img { width: 100%; height: 100%; object-fit: cover; }
+.product-content { padding: 30px; }
+.product-btn { width: 100%; background: rgba(255,255,255,0.05); color: white; padding: 12px; margin-top: 1rem; border: 1px solid var(--border-color); transition: 0.3s; border-radius: 6px; font-weight: var(--fw-medium);}
+.product-card:hover .product-btn { background: var(--accent-blue); border-color: var(--accent-blue); }
+
+/* --- STATS --- */
+.stat-col { border-top: 1px solid var(--border-color); padding-top: 2rem; }
+.stat-title { font-size: 1.2rem; font-weight: var(--fw-bold); margin-bottom: 1rem; color: white; }
+.stat-num { font-size: 3.5rem; font-weight: var(--fw-bold); line-height: 1; margin-bottom: 5px; color: white; }
+.stat-lbl { color: var(--text-muted); font-size: 0.9rem; }
+.arrow-link { color: var(--accent-blue); display: flex; align-items: center; gap: 5px; text-decoration: none; margin-top: 1rem; font-weight: var(--fw-medium); }
+
+/* --- FOOTER --- */
+.footer { background: var(--bg-footer); padding: 80px 0 40px; border-top: 1px solid var(--border-color); color: var(--text-muted); }
+.footer-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 3rem; margin-bottom: 4rem;}
+.footer h3 { color: white; font-size: 1.5rem; margin-bottom: 1rem; font-weight: var(--fw-bold); }
+.footer h4 { color: white; margin-bottom: 1.5rem; font-size: 0.8rem; letter-spacing: 0.05em; font-weight: var(--fw-bold); }
+.footer ul { list-style: none; }
+.footer ul li { margin-bottom: 12px; }
+.footer ul li a { color: var(--text-muted); text-decoration: none; font-weight: var(--fw-light); transition: color 0.2s; }
+.footer ul li a:hover { color: white; }
+.footer-bottom { border-top: 1px solid var(--border-color); padding-top: 2rem; font-size: 0.8rem; text-align: center; }
+
+/* --- RESPONSIVE --- */
+@media (max-width: 960px) {
+  .hero-title { font-size: 3rem; }
+  .nav-links, .nav-btn { display: none; }
+  .mobile-toggle { display: block; }
+  .split-section { grid-template-columns: 1fr; gap: 2rem; }
+  .grid-3 { grid-template-columns: 1fr; }
+}
+
+/* src/App.css */
+
+/* ... keep all existing styles ... */
+
+/* src/App.css */
+
+/* ... keep other styles ... */
+
+/* --- INDUSTRY APPLICATIONS (Clean Text Style) --- */
+.industry-clean-card {
+  background-color: transparent; /* Matches the dark background look */
+  border: 1px solid var(--border-color);
+  border-radius: 4px; /* Sharper corners as per image */
+  padding: 40px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start; /* Left align everything */
+  transition: transform 0.3s ease, border-color 0.3s ease;
+  height: 100%;
+}
+
+.industry-clean-card:hover {
+  transform: translateY(-5px);
+  border-color: var(--accent-blue);
+}
+
+.ind-icon-box {
+  color: var(--text-muted);
+  margin-bottom: 30px;
+}
+
+.ind-clean-title {
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: white;
+  margin-bottom: 15px;
+  line-height: 1.2;
+}
+
+.ind-clean-desc {
+  color: var(--text-muted);
+  font-size: 0.95rem;
+  line-height: 1.6;
+  margin-bottom: 40px;
+  font-weight: 300;
+  min-height: 50px; /* Aligns the stats row */
+}
+
+/* Stats Layout */
+.ind-stats-container {
+  display: flex;
+  flex-direction: column;
+  gap: 25px;
+  margin-bottom: 40px;
+  width: 100%;
+}
+
+.ind-stat-item {
+  border-left: 2px solid var(--accent-blue); /* Optional accent line */
+  padding-left: 15px;
+}
+
+.ind-stat-num {
+  font-size: 2.5rem;
+  font-weight: 700;
+  color: white;
+  line-height: 1;
+  margin-bottom: 5px;
+}
+
+.ind-stat-label {
+  color: var(--text-muted);
+  font-size: 0.85rem;
+}
+
+/* Link Style */
+.ind-link {
+  margin-top: auto; /* Pushes to bottom */
+  color: var(--text-muted);
+  text-decoration: none;
+  font-size: 0.95rem;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  transition: color 0.2s;
+}
+
+.ind-link:hover {
+  color: white;
+}
+/* src/App.css */
+
+/* ... keep existing styles ... */
+
+/* --- NEW: UNIFIED TECH SECTION (Matches Target Image) --- */
+/* src/App.css */
+
+/* --- RESET & VARIABLES (Updated with New Background Color) --- */
+:root {
+  /* BASE BACKGROUNDS */
+  /* This is the new color from your image */
+--bg-dark: #0A1624;      
+  
+  /* Slightly lighter for contrasting sections */
+  --bg-section: #161b24;    
+  
+  /* Lighter still for cards to stand out */
+  --bg-card: #1c222e;       
+  
+  /* Pure black for footer */
+  --bg-footer: #0a0c10;     
+  
+  /* TEXT */
+  --text-main: #ffffff;
+  --text-muted: #94a3b8;    /* Slate 400 */
+  --text-dim: #64748b;      /* Slate 500 */
+
+  /* ACCENT - The BluMotiv Violet/Blue */
+  --accent-blue: #3d38f5; 
+  --accent-blue-hover: #322ed1;
+  --accent-glow: rgba(61, 56, 245, 0.15); 
+
+  /* BORDERS */
+  --border-color: #2a3241;  /* Subtle border matching new bg */
+  
+  /* FONT WEIGHTS */
+  --fw-light: 300;
+  --fw-normal: 400;
+  --fw-medium: 500;
+  --fw-bold: 600;
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+html, body {
+    width: 100%;
+    overflow-x: hidden;
+    background-color: var(--bg-dark);
+    color: var(--text-main);
+    font-family: 'Inter', system-ui, -apple-system, sans-serif;
+    font-weight: var(--fw-normal);
+    -webkit-font-smoothing: antialiased;
+}
+
+/* --- APP WRAPPER (Global Gradient) --- */
+.app {
+  background-color: var(--bg-dark);
+  min-height: 100vh;
+  /* Updated gradient to blend with new background */
+  background-image: radial-gradient(
+    80% 50% at 50% -20%, 
+    var(--accent-glow) 0%, 
+    rgba(17, 21, 28, 0) 100%
+  );
+  background-repeat: no-repeat;
+}
+
+/* --- UTILITIES --- */
+.container {
+  width: 100%;
+  max-width: 1280px;
+  margin-inline: auto;
+  padding: 0 24px;
+}
+
+/* --- BUTTONS --- */
+.btn {
+  padding: 12px 28px;
+  border-radius: 6px;
+  font-weight: var(--fw-medium);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  font-size: 0.95rem;
+}
+.btn-primary { background-color: var(--accent-blue); color: white; border: none; box-shadow: 0 4px 14px 0 rgba(61, 56, 245, 0.39); }
+.btn-primary:hover { background-color: var(--accent-blue-hover); transform: translateY(-1px); }
+
+.btn-outline { background-color: transparent; border: 1px solid rgba(255,255,255,0.2); color: white; }
+.btn-outline:hover { border-color: white; background: rgba(255,255,255,0.05); }
+
+/* --- NAVBAR --- */
+.navbar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  z-index: 1000;
+  padding: 20px 0;
+  transition: all 0.3s ease;
+  background: transparent;
+}
+
+.navbar.scrolled {
+  background-color: rgba(17, 21, 28, 0.9); /* Matches new var(--bg-dark) with opacity */
+  backdrop-filter: blur(12px);
+  padding: 15px 0;
+  border-bottom: 1px solid var(--border-color);
+}
+
+/* src/App.css */
+
+.nav-content { 
+    width: 100%; 
+    max-width: 1280px; 
+    
+    /* --- THIS IS THE FIX: Centers the container --- */
+    margin: 0 auto; 
+    
+    padding: 0 24px;
+    display: flex; 
+    justify-content: space-between; 
+    align-items: center; 
+}
+
+.logo { 
+    font-size: 1.4rem; 
+    font-weight: var(--fw-bold);
+    display: flex; 
+    align-items: center; 
+    gap: 10px; 
+    color: white; 
+    text-decoration: none;
+    letter-spacing: -0.02em;
+}
+
+.nav-links { display: flex; gap: 32px; }
+.nav-links a { 
+    text-decoration: none; 
+    color: #cbd5e1; /* Lighter grey for better contrast on new bg */
+    font-size: 0.95rem; 
+    font-weight: var(--fw-light); 
+    transition: color 0.2s; 
+}
+.nav-links a:hover { color: white; }
+
+.nav-btn { 
+    background: var(--accent-blue);
+    color: white;
+    padding: 8px 20px; 
+    border-radius: 4px; 
+    font-weight: var(--fw-medium); 
+    border: none; 
+    cursor: pointer; 
+    transition: all 0.3s ease; 
+}
+.nav-btn:hover { background: var(--accent-blue-hover); }
+.mobile-toggle { display: none; background: none; border: none; color: white; cursor: pointer; padding: 5px; }
+
+
+/* --- DROPDOWN STYLES --- */
+.nav-dropdown-container {
+  position: relative;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  cursor: pointer;
+}
+
+.nav-link-dropdown-trigger {
+  color: #cbd5e1; /* Matched to nav-links a */
+  font-size: 0.95rem;
+  font-weight: 300;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  transition: color 0.2s;
+}
+
+.nav-dropdown-container:hover .nav-link-dropdown-trigger {
+  color: white;
+}
+
+.nav-dropdown-menu {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  width: 180px;
+  background-color: var(--bg-card);
+  border: 1px solid var(--border-color);
+  border-radius: 6px;
+  padding: 8px 0;
+  box-shadow: 0 10px 25px rgba(0,0,0,0.5);
+  display: flex;
+  flex-direction: column;
+  z-index: 1100;
+}
+
+.dropdown-item {
+  padding: 12px 16px;
+  color: #cbd5e1 !important;
+  font-size: 0.9rem !important;
+  text-decoration: none;
+  transition: all 0.2s;
+  display: block;
+}
+
+.dropdown-item:hover {
+  background-color: rgba(61, 56, 245, 0.1);
+  color: white !important;
+}
+
+/* --- MOBILE MENU --- */
+.mobile-menu-overlay {
+    position: fixed;
+    inset: 0;
+    width: 100vw;
+    height: 100vh;
+    background-color: var(--bg-dark);
+    z-index: 2000;
+    display: flex;
+    flex-direction: column;
+    padding: 24px;
+}
+.mobile-menu-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 40px; }
+.mobile-menu-links { display: flex; flex-direction: column; gap: 0; flex-grow: 1; }
+.mobile-menu-links a { text-decoration: none; color: #e2e8f0; font-size: 1.25rem; font-weight: var(--fw-light); padding: 16px 0; border-bottom: 1px solid var(--border-color); }
+.mobile-menu-btn { width: 100%; padding: 16px; font-size: 1.1rem; margin-top: 20px; background: var(--accent-blue); color: white; border: none; border-radius: 4px;}
+
+
+/* --- HERO SECTION --- */
+.hero {
+  position: relative;
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  overflow: hidden;
+}
+
+/* src/App.css */
+
+/* ... keep previous styles ... */
+
+/* src/App.css */
+
+.hero-bg-wrapper {
+  position: relative;
+  width: 100%;
+  height: 100vh;
+  min-height: 700px;
+}
+
+.hero-bg {
+  /* --- FIX START: Force image to fill container and sit correctly --- */
+  position: absolute;
+  inset: 0;
+  z-index: 1; /* Ensures it sits above the background color div */
+  /* --- FIX END --- */
+
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 20%; 
+}
+
+.hero-overlay {
+  position: absolute;
+  inset: 0;
+  z-index: 2; /* Ensures overlay sits on top of image */
+  
+  /* Lighter dark tint (matches image 1 style) */
+  background: rgba(17, 21, 28, 0.4); 
+}
+
+/* ... rest of CSS ... */
+
+/* src/App.css */
+
+.hero-content {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    /* This centers the content perfectly */
+    transform: translate(-50%, -50%); 
+    z-index: 10;
+    width: 100%;
+    max-width: 900px;
+    padding: 0 20px;
+    
+    /* Ensure text aligns to the center */
+    text-align: center; 
+}
+.hero-title { 
+    font-size: 4rem; 
+    line-height: 1.1; 
+    font-weight: var(--fw-bold);
+    margin-bottom: 1.5rem; 
+    letter-spacing: -0.03em;
+    color: white;
+}
+.hero-subtitle {
+    font-size: 1.25rem;
+    color: #d4d4d8; 
+    margin-bottom: 2.5rem;
+    font-weight: var(--fw-light);
+}
+.hero-actions { display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap; }
+
+/* --- SECTIONS & CARDS --- */
+.section { padding: 100px 0; }
+.section.bg-secondary { background-color: var(--bg-section); }
+
+.section-header { text-align: center; margin-bottom: 60px; }
+.section-title { font-size: 2.5rem; font-weight: var(--fw-bold); margin-bottom: 1rem; color: white; letter-spacing: -0.02em; }
+.section-desc { color: var(--text-muted); font-size: 1.1rem; max-width: 700px; margin-inline: auto; font-weight: var(--fw-light); }
+
+.grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 24px; width: 100%; }
+
+/* src/App.css */
+
+/* ... other styles ... */
+
+/* --- UPDATED: GLASS CARDS --- */
+/* src/App.css */
+
+/* ... other styles ... */
+
+/* --- UPDATED: SHARP EDGES & NO ANIMATION --- */
+.card {
+  /* Glass Effect */
+  background: rgba(255, 255, 255, 0.02); 
+  backdrop-filter: blur(12px); 
+  -webkit-backdrop-filter: blur(12px); 
+  
+  /* Borders & Spacing */
+  border: 1px solid rgba(255, 255, 255, 0.08); 
+  
+  /* --- CHANGE 1: Sharp Edges --- */
+  border-radius: 0; 
+  
+  padding: 40px;
+  
+  /* --- CHANGE 2: Removed transform from transition --- */
+  transition: background-color 0.3s ease, border-color 0.3s ease;
+  
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+}
+
+.card-title {
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: white;
+  margin-bottom: 0.5rem;
+}
+
+.card-subtitle {
+  color: #94a3b8; 
+  font-size: 0.95rem;
+  margin-bottom: 1.5rem;
+  display: block;
+  font-weight: 500;
+}
+
+/* Hover Effect */
+.card:hover {
+  /* --- CHANGE 3: Removed transform (no movement) --- */
+  background: rgba(255, 255, 255, 0.05); 
+  border-color: rgba(255, 255, 255, 0.2);
+}
+
+.card-tags {
+  margin-top: auto; 
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.tag {
+  background: transparent;
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  color: #cbd5e1;
+  font-size: 0.8rem;
+  padding: 6px 14px;
+  
+  /* --- CHANGE 4: Sharp edges for tags too (optional, consistent look) --- */
+  border-radius: 0; 
+  
+  font-weight: 400;
+}
+
+/* ... rest of CSS ... */
+/* --- TECH SPLIT --- */
+/* src/App.css */
+
+/* ... other styles ... */
+
+/* --- UPDATED: SPLIT SECTION CONTAINERS (Glass, Sharp, Aligned) --- */
+.split-section {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 40px;
+  /* Ensures both boxes are equal height */
+  align-items: stretch; 
+}
+
+.dark-box {
+  /* Glass Effect */
+  background: rgba(255, 255, 255, 0.02);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  
+  /* Borders & Sharp Edges */
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 0; /* Sharp corners as requested */
+  
+  padding: 50px;
+  
+  /* Flex Layout for Alignment */
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  height: 100%;
+}
+
+/* Ensure no hover animation/movement */
+.dark-box:hover {
+  transform: none;
+  background: rgba(255, 255, 255, 0.02); /* Keep background same */
+  border-color: rgba(255, 255, 255, 0.08); /* Keep border same */
+}
+
+/* Typography alignment */
+.dark-box h2 {
+  font-size: 2.2rem;
+  font-weight: 700;
+  color: white;
+  margin-bottom: 10px;
+  line-height: 1.1;
+}
+
+.dark-box p {
+  color: #94a3b8; /* Muted text */
+  font-size: 1.1rem;
+  margin-bottom: 40px;
+  font-weight: 400;
+  /* Fixed height for subtitle to ensure lists start at same level */
+  min-height: 30px; 
+}
+
+/* List Styles */
+.feature-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  margin-bottom: 50px;
+  /* Pushes the button to the bottom */
+  flex-grow: 1; 
+  width: 100%;
+}
+
+.feature-list li {
+  display: flex;
+  align-items: flex-start;
+  gap: 15px;
+  margin-bottom: 20px;
+  color: #cbd5e1;
+  font-size: 1rem;
+  line-height: 1.5;
+  padding-bottom: 15px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.05); /* Subtle separator line */
+}
+
+.feature-list li:last-child {
+  border-bottom: none;
+}
+
+/* Square Bullet (Matches Image 2) */
+.square-marker {
+  width: 6px;
+  height: 6px;
+  background-color: var(--accent-blue);
+  margin-top: 9px; /* Aligns with text */
+  flex-shrink: 0;
+  border-radius: 0; /* Sharp square */
+}
+
+/* --- NEW BUTTON STYLE (Matches Image 3) --- */
+.btn-rect {
+  background-color: #1a73e8; /* Bright solid blue */
+  color: white;
+  border: none;
+  border-radius: 0; /* Sharp edges */
+  padding: 16px 32px;
+  font-size: 1rem;
+  font-weight: 600;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+  text-decoration: none;
+}
+
+.btn-rect:hover {
+  background-color: #1557b0; /* Slightly darker on hover */
+  transform: none; /* No movement */
+}
+
+/* Mobile Responsive */
+@media (max-width: 960px) {
+  .split-section { grid-template-columns: 1fr; }
+  .dark-box { height: auto; }
+  .dark-box p { min-height: auto; }
+}
+
+/* --- PRODUCTS --- */
+.product-card { background: var(--bg-card); border: 1px solid var(--border-color); border-radius: 12px; overflow: hidden; transition: transform 0.3s;}
+.product-card:hover { transform: translateY(-5px); }
+.product-img-wrapper { height: 240px; width: 100%; position: relative; overflow: hidden; }
+.product-img { width: 100%; height: 100%; object-fit: cover; }
+.product-content { padding: 30px; }
+.product-btn { width: 100%; background: rgba(255,255,255,0.05); color: white; padding: 12px; margin-top: 1rem; border: 1px solid var(--border-color); transition: 0.3s; border-radius: 6px; font-weight: var(--fw-medium);}
+.product-card:hover .product-btn { background: var(--accent-blue); border-color: var(--accent-blue); }
+
+/* --- STATS --- */
+.stat-col { border-top: 1px solid var(--border-color); padding-top: 2rem; }
+.stat-title { font-size: 1.2rem; font-weight: var(--fw-bold); margin-bottom: 1rem; color: white; }
+.stat-num { font-size: 3.5rem; font-weight: var(--fw-bold); line-height: 1; margin-bottom: 5px; color: white; }
+.stat-lbl { color: var(--text-muted); font-size: 0.9rem; }
+.arrow-link { color: var(--accent-blue); display: flex; align-items: center; gap: 5px; text-decoration: none; margin-top: 1rem; font-weight: var(--fw-medium); }
+
+/* --- FOOTER --- */
+.footer { background: var(--bg-footer); padding: 80px 0 40px; border-top: 1px solid var(--border-color); color: var(--text-muted); }
+.footer-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 3rem; margin-bottom: 4rem;}
+.footer h3 { color: white; font-size: 1.5rem; margin-bottom: 1rem; font-weight: var(--fw-bold); }
+.footer h4 { color: white; margin-bottom: 1.5rem; font-size: 0.8rem; letter-spacing: 0.05em; font-weight: var(--fw-bold); }
+.footer ul { list-style: none; }
+.footer ul li { margin-bottom: 12px; }
+.footer ul li a { color: var(--text-muted); text-decoration: none; font-weight: var(--fw-light); transition: color 0.2s; }
+.footer ul li a:hover { color: white; }
+.footer-bottom { border-top: 1px solid var(--border-color); padding-top: 2rem; font-size: 0.8rem; text-align: center; }
+
+/* --- RESPONSIVE --- */
+@media (max-width: 960px) {
+  .hero-title { font-size: 3rem; }
+  .nav-links, .nav-btn { display: none; }
+  .mobile-toggle { display: block; }
+  .split-section { grid-template-columns: 1fr; gap: 2rem; }
+  .grid-3 { grid-template-columns: 1fr; }
+}
+
+/* src/App.css */
+
+/* ... keep all existing styles ... */
+
+/* src/App.css */
+
+/* ... keep other styles ... */
+
+/* --- INDUSTRY APPLICATIONS (Clean Text Style) --- */
+/* src/App.css */
+
+/* ... other styles ... */
+
+/* --- UPDATED: INDUSTRY CARDS (Glass, Sharp, No Animation) --- */
+.industry-clean-card {
+  /* Glass Effect */
+  background: rgba(255, 255, 255, 0.02);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  
+  /* Borders & Sharp Edges */
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 0; /* Sharp corners */
+  
+  padding: 40px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  height: 100%;
+  
+  /* Only animate background color, no movement */
+  transition: background-color 0.3s ease, border-color 0.3s ease;
+}
+
+/* Hover State - No Movement */
+.industry-clean-card:hover {
+  transform: none; /* Disables movement */
+  background: rgba(255, 255, 255, 0.04); /* Slightly lighter glass */
+  border-color: rgba(255, 255, 255, 0.15);
+}
+
+.ind-icon-box {
+  color: #94a3b8; /* Muted icon color */
+  margin-bottom: 30px;
+}
+
+.ind-clean-title {
+  font-size: 1.4rem;
+  font-weight: 700;
+  color: white;
+  margin-bottom: 15px;
+  line-height: 1.2;
+}
+
+.ind-clean-desc {
+  color: #94a3b8;
+  font-size: 0.95rem;
+  line-height: 1.6;
+  margin-bottom: 40px;
+  font-weight: 400;
+  min-height: 50px;
+}
+
+/* Stats Container */
+.ind-stats-container {
+  display: flex;
+  flex-direction: column;
+  gap: 25px;
+  margin-bottom: 40px;
+  width: 100%;
+  margin-top: auto; /* Pushes stats to bottom */
+}
+
+.ind-stat-item {
+  border-left: 2px solid var(--accent-blue);
+  padding-left: 15px;
+}
+
+.ind-stat-num {
+  font-size: 2.2rem;
+  font-weight: 700;
+  color: white;
+  line-height: 1;
+  margin-bottom: 5px;
+}
+
+.ind-stat-label {
+  color: #94a3b8;
+  font-size: 0.85rem;
+}
+
+/* Link Style */
+.ind-link {
+  color: #cbd5e1;
+  text-decoration: none;
+  font-size: 0.9rem;
+  font-weight: 500;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  transition: color 0.2s;
+}
+
+.ind-link:hover {
+  color: white;
+}
+/* src/App.css */
+
+/* ... keep existing styles ... */
+
+/* --- NEW: UNIFIED TECH SECTION (Matches Target Image) --- */
+.tech-overview-container {
+    display: flex;
+    gap: 80px;
+    background: var(--bg-card);
+    border: 1px solid var(--border-color);
+    border-radius: 16px;
+    padding: 80px 60px;
+    align-items: flex-start;
+}
+
+/* Left side: Header and Button */
+.tech-header-side {
+    flex: 1;
+    max-width: 450px;
+}
+
+/* Right side: 2x2 Grid */
+.tech-grid-side {
+    flex: 2;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 60px 40px; /* Row gap, Column gap */
+}
+
+/* Individual Grid Item */
+.tech-grid-item {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 20px;
+}
+
+.tech-grid-icon {
+    color: var(--accent-blue);
+    background: rgba(61, 56, 245, 0.1);
+    padding: 12px;
+    border-radius: 8px;
+    display: inline-flex;
+}
+
+.tech-grid-title {
+    font-size: 1.3rem;
+    font-weight: 700;
+    color: white;
+    line-height: 1.2;
+}
+
+.tech-grid-desc {
+    color: var(--text-muted);
+    font-size: 1.05rem;
+    line-height: 1.6;
+    font-weight: 300;
+}
+
+/* Responsive adjustments */
+@media (max-width: 1024px) {
+    .tech-overview-container { 
+        flex-direction: column; 
+        padding: 40px;
+        gap: 60px;
+    }
+    .tech-header-side { max-width: 100%; }
+    .tech-grid-side { grid-template-columns: 1fr; gap: 40px; }
+}
+
+/* --- NEW: CALCULATOR BANNER (Image 4 Style) --- */
+.cta-banner-section {
+    padding: 100px 24px;
+    /* A prominent gradient background */
+    background: linear-gradient(135deg, var(--bg-card) 0%, rgba(61, 56, 245, 0.1) 100%);
+    border-top: 1px solid var(--border-color);
+    border-bottom: 1px solid var(--border-color);
+}
+
+.cta-banner-content {
+    max-width: 1000px;
+    margin: 0 auto;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 40px;
+}
+
+.cta-text-block { flex: 1; }
+.cta-text-block h2 { font-size: 2.5rem; font-weight: 700; margin-bottom: 15px; color: white;}
+.cta-text-block p { font-size: 1.2rem; color: var(--text-muted); max-width: 600px; }
+
+
+/* --- NEW: FINAL NEWSLETTER SECTION (Image 5 Style) --- */
+.newsletter-section {
+    padding: 100px 24px;
+    background-color: var(--bg-dark);
+    text-align: center;
+}
+
+.newsletter-container {
+    max-width: 600px;
+    margin: 0 auto;
+    background: var(--bg-card);
+    padding: 50px;
+    border-radius: 12px;
+    border: 1px solid var(--border-color);
+}
+
+.newsletter-form {
+    display: flex;
+    gap: 10px;
+    margin-top: 30px;
+}
+
+.newsletter-input {
+    flex: 1;
+    padding: 14px 20px;
+    border-radius: 6px;
+    border: 1px solid var(--border-color);
+    background: var(--bg-dark);
+    color: white;
+    outline: none;
+}
+.newsletter-input:focus { border-color: var(--accent-blue); }
+
+
+/* RESPONSIVE */
+@media (max-width: 768px) {
+    .cta-banner-content { flex-direction: column; text-align: center; }
+    .newsletter-form { flex-direction: column; }
+    .newsletter-input, .newsletter-btn { width: 100%; }
+}
+
+/* Responsive adjustments */
+@media (max-width: 1024px) {
+    .tech-overview-container { 
+        flex-direction: column; 
+        padding: 40px;
+        gap: 60px;
+    }
+    .tech-header-side { max-width: 100%; }
+    .tech-grid-side { grid-template-columns: 1fr; gap: 40px; }
+}
+
+/* --- NEW: CALCULATOR BANNER (Image 4 Style) --- */
+.cta-banner-section {
+    padding: 100px 24px;
+    /* A prominent gradient background */
+    background: linear-gradient(135deg, var(--bg-card) 0%, rgba(61, 56, 245, 0.1) 100%);
+    border-top: 1px solid var(--border-color);
+    border-bottom: 1px solid var(--border-color);
+}
+
+.cta-banner-content {
+    max-width: 1000px;
+    margin: 0 auto;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 40px;
+}
+
+.cta-text-block { flex: 1; }
+.cta-text-block h2 { font-size: 2.5rem; font-weight: 700; margin-bottom: 15px; color: white;}
+.cta-text-block p { font-size: 1.2rem; color: var(--text-muted); max-width: 600px; }
+
+
+/* --- NEW: FINAL NEWSLETTER SECTION (Image 5 Style) --- */
+.newsletter-section {
+    padding: 100px 24px;
+    background-color: var(--bg-dark);
+    text-align: center;
+}
+
+.newsletter-container {
+    max-width: 600px;
+    margin: 0 auto;
+    background: var(--bg-card);
+    padding: 50px;
+    border-radius: 12px;
+    border: 1px solid var(--border-color);
+}
+
+.newsletter-form {
+    display: flex;
+    gap: 10px;
+    margin-top: 30px;
+}
+
+.newsletter-input {
+    flex: 1;
+    padding: 14px 20px;
+    border-radius: 6px;
+    border: 1px solid var(--border-color);
+    background: var(--bg-dark);
+    color: white;
+    outline: none;
+}
+.newsletter-input:focus { border-color: var(--accent-blue); }
+
+
+/* RESPONSIVE */
+@media (max-width: 768px) {
+    .cta-banner-content { flex-direction: column; text-align: center; }
+    .newsletter-form { flex-direction: column; }
+    .newsletter-input, .newsletter-btn { width: 100%; }
+}
+/* src/App.css */
+
+/* --- TECHNOLOGY PARTNERS SECTION --- */
+.partners-section-home {
+    padding: 80px 24px;
+    background-color: var(--bg-dark); /* Matches your page background */
+    text-align: center;
+}
+
+.partners-section-home h2 {
+    color: #94a3b8; /* Muted text color for the header */
+    font-size: 1.2rem;
+    font-weight: 600;
+    margin-bottom: 50px;
+    text-transform: uppercase;
+    letter-spacing: 0.1em; /* Spacing for that premium look */
+}
+
+.partners-grid-home {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 24px; /* Space between the boxes */
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.partner-logo-box {
+    /* Box Shape & Border */
+    border: 1px solid #2a3441; /* Dark subtle border */
+    background-color: transparent;
+    padding: 30px 40px;
+    
+    /* Sizing */
+    min-width: 200px;
+    flex: 1 1 auto; /* Allows boxes to grow/shrink nicely */
+    
+    /* Text Styles */
+    color: #94a3b8; /* Muted grey text */
+    font-size: 1rem;
+    font-weight: 500;
+    
+    /* Layout */
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    
+    /* Transition for Hover */
+    border-radius: 2px;
+    transition: all 0.3s ease;
+}
+
+/* Hover Effect */
+.partner-logo-box:hover {
+    border-color: var(--accent-blue); /* Highlights border blue */
+    color: white; /* Highlights text white */
+    background-color: rgba(255, 255, 255, 0.02); /* Slight background tint */
+    transform: translateY(-2px); /* Subtle lift */
+    cursor: default;
+}
+/* src/App.css */
+
+/* --- CALCULATOR BANNER (Dark Side-by-Side Style) --- */
+.cta-banner-section {
+    padding: 80px 0;
+    /* Distinct dark background color to stand out from the main page */
+    background-color: #12161f; 
+    /* Subtle top and bottom borders for definition */
+    border-top: 1px solid #1e2532;
+    border-bottom: 1px solid #1e2532;
+}
+
+.cta-banner-content {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 24px;
+    /* Side-by-side flex layout */
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 60px;
+}
+
+.cta-text-block {
+    flex: 1; /* Takes available space */
+}
+
+.cta-text-block h2 {
+    font-size: 2.2rem;
+    font-weight: 700;
+    margin-bottom: 15px;
+    color: white;
+    line-height: 1.2;
+}
+
+.cta-text-block p {
+    font-size: 1.15rem;
+    color: #94a3b8; /* Muted grey text color */
+    max-width: 650px;
+    line-height: 1.6;
+    font-weight: 300;
+}
+
+/* Responsive Adjustment: Stack on smaller screens */
+@media (max-width: 768px) {
+    .cta-banner-content {
+        flex-direction: column;
+        text-align: left;
+        align-items: flex-start;
+        gap: 30px;
+    }
+    /* Optional: make button full-width on mobile */
+    .cta-banner-content div:last-child {
+        width: 100%;
+    }
+    .cta-banner-content .btn {
+         width: 100%;
+    }
+}
+
